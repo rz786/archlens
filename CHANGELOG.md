@@ -13,6 +13,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Repository-wide development instructions.
 - GitHub Copilot compatibility instructions.
 - Technical feasibility plan and proof-of-concept acceptance criteria.
+- Maven foundation with Maven Wrapper and Java 21 build enforcement.
+- JUnit 6 unit and integration testing with JaCoCo coverage reporting.
+- Structured JSON logging using SLF4J and Log4j2 JSON Template Layout with `analysisId` correlation and an `unspecified` default `event`.
 
 ### Changed
 

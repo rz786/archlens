@@ -1,0 +1,52 @@
+{
+  "timestamp": {
+    "$resolver": "timestamp",
+    "pattern": {
+      "format": "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",
+      "timeZone": "UTC"
+    }
+  },
+  "level": {
+    "$resolver": "level",
+    "field": "name"
+  },
+  "service": "archlens",
+  "logger": {
+    "$resolver": "logger",
+    "field": "name"
+  },
+  "event": {
+    "$resolver": "pattern",
+    "pattern": "%equals{%X{event}}{}{unspecified}",
+    "stackTraceEnabled": false
+  },
+  "message": {
+    "$resolver": "message",
+    "stringified": true
+  },
+  "analysisId": {
+    "$resolver": "mdc",
+    "key": "analysisId"
+  },
+  "thread": {
+    "$resolver": "thread",
+    "field": "name"
+  },
+  "exception": {
+    "type": {
+      "$resolver": "exception",
+      "field": "className"
+    },
+    "message": {
+      "$resolver": "exception",
+      "field": "message"
+    },
+    "stackTrace": {
+      "$resolver": "exception",
+      "field": "stackTrace",
+      "stackTrace": {
+        "stringified": true
+      }
+    }
+  }
+}
