@@ -211,7 +211,7 @@ Aggregate relationship metrics from raw counts rather than averaging percentages
 
 ## 7. Development Sequence
 
-The absence of a Maven foundation is intentional at this stage. Maven initialization remains the first implementation milestone and requires an approved implementation plan.
+Each phase requires an approved implementation plan. Phase 1 establishes the Maven foundation before any feasibility experiment is implemented.
 
 | Phase | Scope |
 |---|---|

@@ -8,7 +8,7 @@ It aims to transform source code into meaningful, navigable architecture and dep
 
 **Early Development — Technical Feasibility**
 
-ArchLens is currently in the proof-of-concept phase. Core technical capabilities are being evaluated before full product implementation. The Maven foundation is intentionally not yet initialized; it is the first planned implementation milestone.
+ArchLens is currently in the proof-of-concept phase. Core technical capabilities are being evaluated before full product implementation. The Maven foundation, test setup and structured JSON logging are in place; no analysis functionality is implemented yet.
 
 ## Objectives
 
@@ -57,9 +57,10 @@ Source analysis and Git integration libraries remain subject to technical feasib
 
 ### Prerequisites
 
-- Java 21
-- Maven
+- Java 21 (`JAVA_HOME` must point to a JDK 21 installation)
 - Git
+
+Maven does not need to be installed; the Maven Wrapper downloads the pinned, checksum-verified Maven version.
 
 ### Clone the Repository
 
@@ -68,7 +69,25 @@ git clone https://github.com/rz786/archlens.git
 cd archlens
 ```
 
-Build and execution instructions will be added once the initial Maven foundation is available.
+### Build and Test
+
+```bash
+./mvnw clean verify        # Linux/macOS
+mvnw.cmd clean verify      # Windows
+```
+
+The build enforces Java 21, runs unit tests (Surefire) and integration tests (Failsafe), and produces JaCoCo coverage reports. After dependencies have been downloaded once, add `-o` to build offline.
+
+| Output | Location |
+|---|---|
+| Unit test reports | `target/surefire-reports` |
+| Integration test reports | `target/failsafe-reports` |
+| Unit test coverage | `target/site/jacoco/index.html` |
+| Integration test coverage | `target/site/jacoco-it/index.html` |
+
+### Logging
+
+ArchLens writes structured JSON logs to standard output. The log level defaults to `INFO` and can be overridden with `-Darchlens.log.level=DEBUG`.
 
 ## Documentation
 
